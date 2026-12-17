@@ -1,0 +1,389 @@
+/* =================================
+   GLOBAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #050205;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 30px 25px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* =================================
+   TOP HEADING
+================================= */
+
+.top {
+    width: 100%;
+    max-width: 1200px;
+    text-align: left;
+    padding: 10px 20px;
+    z-index: 5;
+}
+
+.top h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    color: #fff5f5;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.top p {
+    font-size: 16px;
+    margin-top: 5px;
+    color: #ffffff;
+}
+
+.top small {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #ff9bc5;
+}
+
+/* =================================
+   FLOWER VIEWING AREA
+================================= */
+
+#flower-stage {
+    width: 100%;
+    max-width: 1300px;
+
+    height: 900px;
+    min-height: 650px;
+
+    margin: 10px auto;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#flower-stage:active {
+    cursor: grabbing;
+}
+
+#flower-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+/* =================================
+   LOADING
+================================= */
+
+#loading {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #ffb2d0;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   MAIN MESSAGE
+================================= */
+
+h2 {
+    width: 100%;
+    max-width: 950px;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 4vw, 48px);
+
+    line-height: 1.35;
+
+    color: #fff5f5;
+
+    margin-top: 5px;
+
+    font-weight: bold;
+}
+
+.subtitle {
+    margin-top: 20px;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    letter-spacing: 0.5px;
+
+    color: #ff9bc5;
+}
+
+/* =================================
+   LOVE BUTTON
+================================= */
+
+#surprise {
+    margin-top: 30px;
+
+    padding: 17px 45px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #ff9cc8,
+        #e65b9b
+    );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(255, 105, 170, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+#surprise:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 35px rgba(255, 105, 170, 0.6);
+}
+
+/* =================================
+   POPUP MODAL
+================================= */
+
+#modal {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+
+    padding: 20px;
+
+    backdrop-filter: blur(8px);
+}
+
+#modal.show {
+    display: flex;
+}
+
+#modal .modal-content {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 45px 30px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #351322,
+        #160711
+    );
+
+    border: 1px solid rgba(255, 160, 200, 0.3);
+
+    box-shadow:
+        0 0 60px rgba(255, 70, 150, 0.2);
+
+    animation: popup 0.4s ease;
+}
+
+#modal h2 {
+    font-size: 35px;
+    color: #ffb0d0;
+}
+
+#modal p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #fff;
+    margin-top: 20px;
+}
+
+#close {
+    margin-top: 25px;
+
+    padding: 12px 35px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #ed76aa;
+
+    color: white;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 20px 12px 40px;
+    }
+
+    .top {
+        padding: 10px;
+    }
+
+    #flower-stage {
+        height: 700px;
+        min-height: 550px;
+    }
+
+    h2 {
+        font-size: 30px;
+        padding: 0 10px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    #surprise {
+        padding: 15px 35px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #flower-stage {
+        height: 620px;
+        min-height: 500px;
+    }
+
+    .top h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    #modal .modal-content {
+        padding: 35px 20px;
+    }
+}/* FLOWER INSTRUCTIONS */
+
+.flower-instructions {
+    text-align: center;
+    color: #e7a7bd;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    margin-top: -10px;
+}
+
+/* LOVE MESSAGE */
+
+.love-message {
+    width: 100%;
+    text-align: center;
+    padding: 20px 10px 50px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    color: #d99ab5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* POPUP FLOWER */
+
+.modal-flower {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
